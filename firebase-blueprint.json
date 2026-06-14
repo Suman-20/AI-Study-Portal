@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile containing streak and progress statistics",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The unique Firebase Authentication user ID"
+        },
+        "email": {
+          "type": "string",
+          "description": "The primary email address of the user"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The displayed name of the user"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of profile creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last profile update"
+        },
+        "studyStreak": {
+          "type": "integer",
+          "description": "Current consecutive days of study"
+        },
+        "lastStudyDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Last date user logged a study activity (YYYY-MM-DD)"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "An uploaded study note document or inserted text text",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the note"
+        },
+        "userId": {
+          "type": "string",
+          "description": "The user owner ID of this note"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the study note"
+        },
+        "content": {
+          "type": "string",
+          "description": "The primary text body of the note"
+        },
+        "summary": {
+          "type": "string",
+          "description": "An AI-generated summary of the note contents"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last modification"
+        }
+      },
+      "required": ["id", "userId", "title", "content", "createdAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "A generated multi-choice quiz based on notes content",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the quiz"
+        },
+        "userId": {
+          "type": "string",
+          "description": "The user owner ID of this quiz"
+        },
+        "noteId": {
+          "type": "string",
+          "description": "Optional associated notes ID"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the quiz"
+        },
+        "questions": {
+          "type": "array",
+          "description": "The list of quiz questions",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "questionText": { "type": "string" },
+              "options": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "correctAnswerIndex": { "type": "integer" },
+              "explanation": { "type": "string" }
+            }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of quiz generation"
+        }
+      },
+      "required": ["id", "userId", "title", "questions", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Details of an individual quiz testing attempt",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the attempt"
+        },
+        "userId": {
+          "type": "string",
+          "description": "The user who attempted the quiz"
+        },
+        "quizId": {
+          "type": "string",
+          "description": "The ID of the attempted quiz"
+        },
+        "score": {
+          "type": "integer",
+          "description": "Count of correctly answered questions"
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total count of questions in the quiz"
+        },
+        "userAnswers": {
+          "type": "array",
+          "description": "Indices of answers provided by the user",
+          "items": { "type": "integer" }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when this quiz was submitted"
+        }
+      },
+      "required": ["id", "userId", "quizId", "score", "totalQuestions", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Collection storing student profile properties, daily streaks, and progress records"
+    },
+    "notes/{noteId}": {
+      "schema": "Note",
+      "description": "Collection storing study notes created and uploaded by students"
+    },
+    "quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Collection storing AI-generated quizzes of the study materials"
+    },
+    "quizAttempts/{attemptId}": {
+      "schema": "QuizAttempt",
+      "description": "Collection storing completed test results and score stats for progress tracking"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AI-Powered Study Portal",
+  "description": "An interactive study portal with note uploads, automatic AI quiz generation, full chat assistant, progress analytics, and Firebase authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
